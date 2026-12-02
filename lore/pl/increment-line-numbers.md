@@ -6,8 +6,8 @@ description: The benefits of still using Perl
 
 ## The Situation
 
-I had some Python code working on a custom `Line(int)` object. All of the 
-line numbers had to be moved up by 9, for example
+I had some Python code working on a custom `Line(int)` object. 
+All of the line numbers had to be moved up by 9, for example
 
 ```py
 [Line(11),
@@ -27,16 +27,15 @@ This is a perfect job for Perl. What I would need is to be able to match on
 the regex `Line\([0-9][0-9]?)` and then refer to the first capture group as a 
 number (i.e. the `([0-9][0-9]?)`) and then subtract it by 9.
 
-This would have been annoying to do with a standard find-and-replace operation and might be 
-doeable with a Shell script:
+This would have been annoying to do with a standard find-and-replace 
+operation and might be doeable with a Shell script:
 
 - even then it would have been annoying;
 - the Shell cannot access the first capture group `\1` programatically;
-- even if it could, it would have to be interpretted as a number and then
-  manipulated with a cursed `$(( ... - 9))` operation.
+- even if it could, it would have to be interpretted as a number and then manipulated with a cursed `$(( ... - 9))` operation.
 
-There is also the rabit hole of having to do file manipulation; not difficult, 
-but just tedious. For example say we were working with Python, we would need:
+There is also the rabit hole of having to do file manipulation; not difficult, but just tedious. 
+For example say we were working with Python, we would need:
 
 1. to open the code file;
 2. work on an updated copy of each line;
@@ -60,10 +59,7 @@ The command line flags tackle the IO:
 
 The true power is in the options of the substitute Perl command `s/.../.../eg`:
 
-- `e` lets us evaluate the replacement string as if it were a Perl expression, 
-  giving us the power to do mathematical manipulations;
-  - this addresses the earlier concern of not being able to work with the first 
-    capture group `$1` programatically;
-  - Perl handles the casting for us so running `$1 - 6` will treat `$1` as if 
-    it were an integer;
+- `e` lets us evaluate the replacement string as if it were a Perl expression, giving us the power to do mathematical manipulations;
+  - this addresses the earlier concern of not being able to work with the first capture group `$1` programatically;
+  - Perl handles the casting for us so running `$1 - 6` will treat `$1` as if it were an integer;
 - `g` lets us run this replacement for all matches of the search Regex.
